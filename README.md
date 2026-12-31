@@ -1,22 +1,53 @@
-# Always Eternal Urihyeok ♡ — catalog website
+# Always Eternal Urihyeok Shop
 
-## Chức năng
-- Khách truy cập chỉ xem, tìm kiếm và lọc sản phẩm.
-- Admin đăng nhập để thêm, sửa, xóa sản phẩm.
-- Mỗi sản phẩm có nhiều ảnh, giá, danh mục, số lượng, Rules, DLCK và trạng thái.
-- Dữ liệu lưu bền vững trong Netlify Blobs, không liên kết Google Sheets.
+Website danh mục sản phẩm và tra cứu tình trạng đơn hàng bằng Tên Facebook. Chạy trên Netlify, lưu dữ liệu bằng Netlify Blobs (không phụ thuộc Google Sheets).
 
-## Triển khai
-1. Giải nén ZIP.
-2. Đưa toàn bộ thư mục lên GitHub hoặc dùng Netlify deploy từ repository.
-3. Trong Netlify, vào Site configuration → Environment variables, tạo:
-   - `ADMIN_PASSWORD`: mật khẩu riêng của admin.
-   - `SESSION_SECRET`: chuỗi bí mật dài, ngẫu nhiên, không trùng mật khẩu.
-4. Build command: `npm install` (nếu Netlify hỏi); Publish directory: `.`.
-5. Deploy site. Netlify Blobs cần site được deploy trên Netlify để lưu dữ liệu.
-6. Mở website. Khách chỉ xem. Bấm Admin để đăng nhập và quản lý sản phẩm.
+## Có gì trong website?
+
+- Trang khách: lưới 4 cột trên máy tính, album ảnh chuyển trái/phải, đơn giá, danh mục, số lượng đã gom.
+- Tìm kiếm tên sản phẩm, lọc danh mục, tổng số sản phẩm.
+- Tra cứu đơn hàng bằng Tên Facebook.
+- Admin: đăng nhập riêng; thêm/sửa/xóa sản phẩm; thêm nhiều ảnh; cập nhật giá, DLCK, Rules; thêm/sửa/xóa đơn hàng và cập nhật 5 trạng thái.
+- Dữ liệu lưu trong Netlify Blobs, không mất khi tải lại trang.
+
+## 1. Đưa mã nguồn lên GitHub
+
+1. Giải nén file ZIP.
+2. Đăng nhập GitHub, tạo repository mới (ví dụ `always-eternal-uri-shop`).
+3. Mở repository → **Add file → Upload files**.
+4. Kéo toàn bộ nội dung bên trong thư mục đã giải nén lên GitHub (cần thấy `index.html`, `admin.html`, `netlify.toml`, `netlify/`, `package.json` ở thư mục gốc).
+5. Chọn **Commit changes**.
+
+## 2. Kết nối Netlify
+
+1. Đăng nhập Netlify → **Add new site → Import an existing project**.
+2. Chọn GitHub và repository vừa tạo.
+3. Build command để trống; Publish directory nhập `.`.
+4. Deploy site.
+
+## 3. Cài mật khẩu Admin
+
+Trong Netlify, mở site → **Site configuration → Environment variables** (hoặc **Environment variables**) → thêm:
+
+- `ADMIN_PASSWORD`: mật khẩu Admin do bạn tự đặt.
+- `SESSION_SECRET`: một chuỗi bí mật dài, khó đoán (ít nhất 32 ký tự).
+
+Lưu biến môi trường rồi vào **Deploys → Trigger deploy → Clear cache and deploy site** để áp dụng.
+
+Sau khi deploy, trang khách ở địa chỉ website; trang quản trị ở `/admin.html`.
+
+## 4. Dùng website
+
+1. Mở `/admin.html` và đăng nhập bằng `ADMIN_PASSWORD`.
+2. Vào tab **Sản phẩm** để thêm sản phẩm, chọn nhiều ảnh, nhập giá, danh mục, số lượng đã gom, DLCK và Rules.
+3. Vào tab **Đơn hàng** để thêm tên Facebook, chọn sản phẩm, số lượng và tình trạng.
+4. Khách mở trang chủ, kéo xuống **Kiểm tra tình trạng đơn hàng**, nhập tên Facebook đã dùng khi đặt.
 
 ## Lưu ý
-- Không chia sẻ ADMIN_PASSWORD hoặc SESSION_SECRET.
-- Ảnh được lưu dạng data URL trong Netlify Blobs. Nên nén ảnh trước khi tải lên để website tải nhanh.
-- Mẫu này là bộ khởi đầu. Nên bật giới hạn truy cập admin/2FA ở tài khoản Netlify và giữ mật khẩu mạnh.
+
+- Tên Facebook được tìm theo chuỗi gần đúng, không phân biệt chữ hoa/thường và dấu tiếng Việt. Nếu nhiều người trùng tên, kết quả có thể gồm nhiều đơn; Admin nên ghi tên Facebook đủ rõ.
+- Mỗi ảnh tải lên giới hạn 1,4 MB; có thể chọn nhiều ảnh cho một sản phẩm. Để website tải nhanh, nên nén ảnh trước khi tải.
+- Dữ liệu sản phẩm và đơn hàng là dữ liệu thật trên website; chỉ nhập thông tin cần thiết, không nhập mật khẩu hoặc dữ liệu nhạy cảm của khách.
+- Trang tra cứu công khai chỉ trả về tên Facebook, sản phẩm, số lượng, trạng thái và ghi chú của các đơn khớp. Tránh ghi thông tin riêng tư vào ghi chú.
+- Mật khẩu Admin không đặt trong mã nguồn; hãy giữ bí mật các biến môi trường Netlify.
+- Đây là bản khởi tạo: chưa có dữ liệu mẫu. Hãy đăng nhập Admin và tạo sản phẩm/đơn hàng của bạn.

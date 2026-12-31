@@ -2,52 +2,35 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Always Eternal Urihyeok ♡</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{font-family:Quicksand,sans-serif;color:#40383b;background:#f8f7f3}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.wrap{max-width:1440px;margin:auto;padding:22px 24px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-size:clamp(22px,3vw,32px);font-weight:700;color:#bd765f}.adminbtn,.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:#bd765f;color:#fff}.ghost{background:#fff;border:1px solid #e7e1dc;color:#655b57}
-.filters{background:#fff;border:1px solid #e9e4df;border-radius:18px;padding:16px;margin-bottom:18px}.searchrow{display:flex;gap:10px}.searchrow input{flex:1}.input{width:100%;border:1px solid #e6dfda;border-radius:12px;padding:12px;background:#fff;outline:none}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid #e6dfda;background:#faf9f7;padding:8px 13px;border-radius:22px;font-size:13px;font-weight:700}.chip.active{background:#bd765f;color:white;border-color:#bd765f}.count{font-size:13px;color:#817873}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #e9e4df;border-radius:16px;padding:12px;min-width:0}.cardtop{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:0 2px 12px}.stock{font-weight:700;color:#328269}.status{color:#756c67}.photo{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#f1eeeb}.photo img{width:100%;height:100%;object-fit:cover}.noimg{height:100%;display:grid;place-items:center;color:#a69b95;font-size:13px}.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#fff9;box-shadow:0 0 2px #555}.dots i.on{background:#bd765f}.arrows{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 7px}.arrows button{border:0;border-radius:50%;width:30px;height:30px;background:#fffE;color:#554a45}.name{font-weight:700;margin:14px 2px 6px}.desc{font-size:13px;color:#817873;min-height:18px}.price{font-size:19px;font-weight:700;color:#bd765f;margin:10px 2px}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#746a65;margin:7px 2px}.tag{background:#f4f0eb;padding:5px 8px;border-radius:8px}.state{font-weight:700;padding:5px 8px;border-radius:8px;background:#f8eee8;color:#a35c42}.state[data-s="Đã đặt in"]{background:#edf3fb;color:#4f78a5}.state[data-s="Đang gói"]{background:#f4effa;color:#8260a2}.state[data-s="Đang ship"]{background:#eaf5ef;color:#328269}.state[data-s="DONE"]{background:#e8f4ec;color:#28764c}.detail{border-top:1px solid #eee8e3;margin-top:10px;padding-top:9px;font-size:12px;line-height:1.6;color:#6c625d}.detail b{color:#49403c}
-.empty{padding:45px;text-align:center;color:#887e78;grid-column:1/-1}.modal{position:fixed;inset:0;background:#211a1acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{background:#fff;border-radius:18px;padding:22px;width:min(680px,100%);max-height:92vh;overflow:auto}.dialog h2{margin:0 0 15px;color:#bd765f}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;font-size:13px;font-weight:700}.wide{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.hint{font-size:12px;color:#837973;font-weight:500}.adminbar{display:none;gap:8px;align-items:center}.adminbar.show{display:flex}.editrow{display:flex;gap:7px;margin-top:12px}.editrow button{flex:1}.loginbox{width:min(390px,100%)}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:15px 12px 40px}.brand{font-size:21px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:12px}.photo{aspect-ratio:1.1}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand">Always Eternal Urihyeok ♡</div><div id="adminbar" class="adminbar"><button class="btn" id="addBtn">＋ Thêm sản phẩm</button><button class="btn ghost" id="logoutBtn">Đăng xuất</button></div><button id="adminOpen" class="adminbtn ghost">Admin</button></header>
-<section class="filters"><div class="searchrow"><input id="search" class="input" placeholder="⌕ Tìm tên sản phẩm..."><button class="btn ghost" id="clear">Xóa lọc</button></div><div id="chips" class="chips"></div><div class="count" id="count"></div></section>
-<section class="grid" id="products"><div class="empty">Đang tải sản phẩm...</div></section>
+<title>Always Eternal Urihyeok Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">Always Eternal <span>Urihyeok Shop</span></a>
+  <nav><a href="#products">Sản phẩm</a><a href="#lookup">Tra cứu đơn hàng</a><a class="admin-link" href="/admin.html">Admin</a></nav>
+</header>
+<main class="page">
+  <section class="hero">
+    <div><p class="eyebrow">WELCOME TO OUR LITTLE SHOP</p><h1>Always Eternal Urihyeok Shop</h1><p class="muted">Danh sách sản phẩm & cập nhật đơn hàng</p></div>
+    <div class="hero-mark">♡</div>
+  </section>
+  <section id="products" class="section">
+    <div class="section-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>Sản phẩm</h2></div><span id="product-count" class="count">Đang tải...</span></div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Tìm tên sản phẩm..." aria-label="Tìm tên sản phẩm">
+      <select id="category"><option value="">Tất cả danh mục</option></select>
+    </div>
+    <div id="product-grid" class="product-grid"><div class="empty">Đang tải sản phẩm...</div></div>
+  </section>
+  <section id="lookup" class="section lookup-section">
+    <div class="section-heading"><div><p class="eyebrow">ORDER TRACKING</p><h2>Kiểm tra tình trạng đơn hàng</h2></div></div>
+    <p class="muted">Nhập tên Facebook đã dùng khi đặt hàng để xem tiến độ đơn.</p>
+    <form id="lookup-form" class="lookup-form"><input id="facebook-name" required minlength="2" placeholder="Nhập tên Facebook"><button class="primary">Tra cứu</button></form>
+    <div id="lookup-result" aria-live="polite"></div>
+  </section>
 </main>
-<div class="modal" id="loginModal"><div class="dialog loginbox"><h2>Đăng nhập quản trị ♡</h2><label class="field">Mật khẩu admin<input id="adminPassword" class="input" type="password" placeholder="Nhập mật khẩu"></label><div id="loginError" class="hint"></div><div class="actions"><button class="btn ghost" data-close="loginModal">Hủy</button><button class="btn" id="loginBtn">Đăng nhập</button></div></div></div>
-<div class="modal" id="editModal"><div class="dialog"><h2 id="editTitle">Thêm sản phẩm</h2><form id="productForm"><input type="hidden" id="pid"><div class="formgrid">
-<label class="field">Tên sản phẩm<input class="input" id="pname" required></label>
-<label class="field">Giá (VD: 85.000đ)<input class="input" id="price" required></label>
-<label class="field">Danh mục<input class="input" id="category" placeholder="Ví dụ: Doll/Key bông"></label>
-<label class="field">Số lượng còn<input class="input" id="stock" type="number" min="0" value="0"></label>
-<label class="field">Deadline chuyển khoản (DLCK)<input class="input" id="deadline" placeholder="VD: 05/01/2027"></label>
-<label class="field">Tình trạng<select class="input" id="status"><option>Đang chuyển khoản</option><option>Đã đặt in</option><option>Đang gói</option><option>Đang ship</option><option>DONE</option></select></label>
-<label class="field wide">Rules<textarea class="input" id="rules" rows="2" placeholder="Quy định/ghi chú mua hàng"></textarea></label>
-<label class="field wide">Ảnh sản phẩm (chọn nhiều ảnh)<input class="input" id="images" type="file" accept="image/*" multiple><span class="hint">Ảnh sẽ được lưu cùng dữ liệu website. Nên dùng ảnh đã nén, mỗi ảnh dưới 1 MB.</span></label>
-</div><div class="actions"><button type="button" class="btn ghost" data-close="editModal">Hủy</button><button class="btn" type="submit">Lưu sản phẩm</button></div></form></div></div>
-<script>
-const $=id=>document.getElementById(id);let products=[],adminToken=sessionStorage.getItem("shop_admin_token")||"",category="Tất cả",slides={};
-const states=["Đang chuyển khoản","Đã đặt in","Đang gói","Đang ship","DONE"];
-async function api(path,opts={}){const h=opts.headers||{};if(adminToken)h.Authorization="Bearer "+adminToken;return fetch("/.netlify/functions/"+path,{...opts,headers:h});}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function load(){try{const r=await api("products");const d=await r.json();if(!r.ok)throw Error(d.message);products=d.products||[];render();}catch(e){$("products").innerHTML='<div class="empty">Không tải được danh sách sản phẩm. Kiểm tra cấu hình Netlify.</div>';}}
-function render(){const q=$("search").value.trim().toLowerCase(),cats=["Tất cả",...new Set(products.map(p=>p.category).filter(Boolean))];$("chips").innerHTML=cats.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");$("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});let list=products.filter(p=>(category==="Tất cả"||p.category===category)&&(`${p.name} ${p.category}`.toLowerCase().includes(q)));$("count").textContent=`${list.length} / ${products.length} sản phẩm`;$("products").innerHTML="";
-if(!list.length){$("products").innerHTML='<div class="empty">Chưa có sản phẩm phù hợp ♡</div>';return;}
-list.forEach(p=>{let idx=slides[p.id]||0,imgs=p.images||[],src=imgs[idx]||"";let card=document.createElement("article");card.className="card";card.innerHTML=`<div class="cardtop"><span class="stock">CÒN ${Number(p.stock)||0} SẢN PHẨM</span><span class="status">${esc(p.status)}</span></div><div class="photo">${src?`<img src="${src}" alt="${esc(p.name)}">`:'<div class="noimg">Chưa có hình ảnh</div>'}${imgs.length>1?`<div class="arrows"><button data-dir="-1">‹</button><button data-dir="1">›</button></div><div class="dots">${imgs.map((_,i)=>`<i class="${i===idx?"on":""}"></i>`).join("")}</div>`:""}</div><div class="name">${esc(p.name)}</div><div class="desc">${esc(p.category||"")}</div><div class="price">${esc(p.price)}</div><div class="meta"><span class="tag">${esc(p.category||"Sản phẩm")}</span><span class="state" data-s="${esc(p.status)}">${esc(p.status)}</span></div><div class="detail"><div><b>DLCK:</b> ${esc(p.deadline||"Chưa cập nhật")}</div><div><b>Rules:</b> ${esc(p.rules||"Chưa cập nhật")}</div></div>${adminToken?'<div class="editrow"><button class="btn ghost" data-edit="1">Chỉnh sửa</button><button class="btn ghost" data-del="1">Xóa</button></div>':""}`;
-card.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{slides[p.id]=(idx+Number(b.dataset.dir)+imgs.length)%imgs.length;render()});if(adminToken){card.querySelector("[data-edit]").onclick=()=>edit(p);card.querySelector("[data-del]").onclick=()=>removeProduct(p.id);} $("products").appendChild(card);});}
-$("search").oninput=render;$("clear").onclick=()=>{$("search").value="";category="Tất cả";render()};
-$("adminOpen").onclick=()=>{$("loginModal").classList.add("open");$("adminPassword").focus()};
-$("loginBtn").onclick=async()=>{const r=await fetch("/.netlify/functions/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("adminPassword").value})});const d=await r.json();if(!r.ok){$("loginError").textContent=d.message||"Đăng nhập thất bại";return;}adminToken=d.token;sessionStorage.setItem("shop_admin_token",adminToken);$("loginModal").classList.remove("open");$("adminOpen").style.display="none";$("adminbar").classList.add("show");render();};
-$("adminPassword").onkeydown=e=>{if(e.key==="Enter")$("loginBtn").click()};
-$("logoutBtn").onclick=()=>{adminToken="";sessionStorage.removeItem("shop_admin_token");$("adminbar").classList.remove("show");$("adminOpen").style.display="";render()};
-$("addBtn").onclick=()=>edit(null);
-function edit(p){$("productForm").reset();$("pid").value=p?.id||"";$("editTitle").textContent=p?"Chỉnh sửa sản phẩm":"Thêm sản phẩm";$("pname").value=p?.name||"";$("price").value=p?.price||"";$("category").value=p?.category||"";$("stock").value=p?.stock??0;$("deadline").value=p?.deadline||"";$("status").value=p?.status||states[0];$("rules").value=p?.rules||"";$("editModal").classList.add("open");}
-async function fileData(file){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(file);});}
-$("productForm").onsubmit=async e=>{e.preventDefault();const id=$("pid").value||crypto.randomUUID();let old=products.find(p=>p.id===id);const chosen=[...$("images").files];let images=old?.images||[];if(chosen.length)images=await Promise.all(chosen.map(fileData));const p={id,name:$("pname").value.trim(),price:$("price").value.trim(),category:$("category").value.trim(),stock:Number($("stock").value)||0,deadline:$("deadline").value.trim(),status:$("status").value,rules:$("rules").value.trim(),images};const r=await api("products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product:p})});const d=await r.json();if(!r.ok){alert(d.message||"Không lưu được");return;} $("editModal").classList.remove("open");await load();};
-async function removeProduct(id){if(!confirm("Xóa sản phẩm này?"))return;const r=await api("products",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});const d=await r.json();if(!r.ok)alert(d.message||"Không xóa được");else load();}
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.remove("open"));
-if(adminToken){$("adminOpen").style.display="none";$("adminbar").classList.add("show")}load();
-</script></body></html>
+<footer>Always Eternal Urihyeok Shop <span>Made with ♡</span></footer>
+<script src="/app.js"></script>
+</body></html>
